@@ -1,0 +1,18 @@
+---
+import type {Media} from '../data/portfolio'
+interface Props { item: Media; name: string }
+const { item, name } = Astro.props
+---
+<div class="media" style={`aspect-ratio:${item.ratio};--pos:${item.position[0]}% ${item.position[1]}%`}>
+  <img src={item.poster} alt={item.alt} loading="lazy" decoding="async"/>
+  {item.video && <>
+    <video muted loop playsinline hidden aria-hidden="true" preload="none" poster={item.poster} data-src={item.video}></video>
+    <button hidden type="button" class="toggle" data-label={name + ' demo'} aria-label={'Play ' + name + ' demo'}></button>
+  </>}
+</div>
+<script>
+  import { playback } from '../scripts/playback'
+  document.querySelectorAll<HTMLButtonElement>('.media .toggle').forEach(button => {
+    playback(button.parentElement!.querySelector('video')!, button, button.dataset.label!, true)(true)
+  })
+</script>

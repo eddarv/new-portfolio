@@ -1,139 +1,18 @@
 ---
-import logo from '../assets/logo.svg';
+import Arrow from './Arrow.astro'
 ---
-<header class="header">
-  <div class="header__logo-container">
-    <img src={logo.src} alt="Logo" class="header__logo" />
-  </div>
-  <nav class="header__nav">
-    <a href="#hero" class="header__nav-item">Home</a>
-    <a href="#about" class="header__nav-item">About me</a>
-    <a href="#designs" class="header__nav-item">Designs</a>
-    <a href="#development" class="header__nav-item">Development</a>
-    <a href="#contact" class="header__nav-item header__nav-item--contact">
-        <div class="header__nav-item__text"> 
-            Contact
-        </div>
-    </a>
+<header class="wrap masthead">
+  <a class="brand" href="#hero" aria-label="Edward Ramirez, home">
+    <svg width="44" height="44" viewBox="-4 -4 108 108" fill="currentColor" aria-hidden="true">
+      <path d="M0 28 100 0 88 22 19 41 0 45Z"/>
+      <path d="M15 41 81 31 69 53 19 69 0 72 0 55Z"/>
+      <path d="M15 69 100 56 88 78 0 100 0 83Z"/>
+    </svg>
+  </a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#tools">Tools</a>
   </nav>
-  <div class="header__blur"></div>
-  <div class="header__blur--2"></div>
+  <a class="pill" href="#contact">Let's talk <Arrow /></a>
 </header>
-
-<style>
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 30px 60px;
-      color: white;
-      position: fixed;
-      z-index: 100;
-      width: 100%;
-	  box-sizing: border-box;
-      background: linear-gradient(
-      to top,
-        #06060900 0%, 
-        #060609ff 100%
-      );
-      max-width: 1920px;
-    }
-
-    .header__logo-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .header__logo {
-      width: 200px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .header__nav {
-      display: flex;
-      align-items: center;
-      gap: 50px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .header__nav-item {
-      color: rgb(190, 190, 190);
-      opacity: 100%;
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .header__nav-item:hover {
-        color: #fff;
-    }
-
-    .header__nav-item--contact {
-        padding: 1px 1.5px;
-      border-radius: 9999px;
-      background: linear-gradient(
-      140deg,
-        rgba(172, 64, 242, 1) 14%,
-        rgba(19, 94, 242, 1) 53%,
-        rgba(7, 7, 13, 0.24) 98%
-      );
-    }
-
-    .header__nav-item__text{
-    background: #060609;
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0.5rem 1rem;
-    transition: background-color 0.5s ease
-    }
-
-    .header__nav-item--contact:hover .header__nav-item__text{
-        background: #06060900;
-
-    }
-    .header__blur{
-      width: 200%;
-      height: 100%;
-      position: absolute;
-      top: -20px;
-      left: -40px;
-      z-index: 0;
-      filter: blur(40px);
-      background: #150417;
-    }
-
-    .header__blur--2{
-      width: 200%;
-      height: 100%;
-      position: absolute;
-      top: -80px;
-      left: -40px;
-      z-index: 0;
-      filter: blur(40px);
-      background: #0c020d;
-    }
-
-    @media (max-width: 950px) {
-        .header__nav{
-            display: none;
-            background: none;
-        }
-        .header{
-          justify-content: center;
-          align-self: center;
-          position: relative;
-          padding-bottom: 0;
-        }
-        .header__blur{
-          display: none;
-        }
-        .header__blur--2{
-          display: none;
-        }
-    }
-  </style>

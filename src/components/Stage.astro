@@ -1,0 +1,43 @@
+---
+import type {Media} from '../data/portfolio'
+interface Props {
+  media: Media
+  detail?: Media
+  name: string
+  layout: string
+  tint: string
+  url?: string
+  echo?: 'torus' | 'stack'
+}
+const {media, detail, name, layout, tint, url, echo} = Astro.props
+const browser = Boolean(url)
+const host = url && new URL(url).hostname.replace(/^www[0-9]*\./,'')
+---
+<div class:list={['stage', browser ? 'web-stage' : 'app-stage', layout]} style={`--tone:${tint};--wash:url("${media.poster}")`} data-echo={echo}>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="rig">
+    <div class="crystal" aria-hidden="true"></div>
+    {[media, detail].map((item, i) => item && (
+      <div class:list={['device',i ? 'detail' : 'primary', !i && browser ? 'browser' : 'handset']}>
+        {!i && browser && <div class="tabs" aria-hidden="true">{host}</div>}
+        <div class="media" style={`aspect-ratio:${item.ratio};--pos:${item.position.join('% ')}%`}>
+          <img src={item.poster} alt={item.alt} loading="lazy" decoding="async" />
+          {item.video && <video muted loop playsinline hidden aria-hidden="true" preload="none" poster={item.poster} data-src={item.video} />}
+        </div>
+      </div>
+    ))}
+  </div>
+  {[media,detail].map((item,i) => item?.video && (
+    <button hidden type="button" class="toggle" data-screen={i ? 'detail':'primary'} data-label={name + (i?' detail':'') + ' demo'} aria-label={'Play ' + name + ' demo'}></button>
+  ))}
+</div>
+<script>
+  import {playback} from '../scripts/playback'
+  document.querySelectorAll<HTMLButtonElement>('[data-screen]').forEach(button => {
+    const video = button.parentElement!.querySelector<HTMLVideoElement>('.'+button.dataset.screen+' video')!
+    const enable = playback(video, button, button.dataset.label!, true)
+    const sync = () => enable(document.body.dataset.gl === 'on')
+    document.addEventListener('gl-status', sync)
+    sync()
+  })
+</script>

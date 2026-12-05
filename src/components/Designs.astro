@@ -1,260 +1,37 @@
 ---
-import unloop from '../assets/Unloop.png';
-import relax from '../assets/Relax.png';
-import unloopDesign from '../assets/unloop-design.png';
-import relaxDesign from '../assets/relax-design.png';
-
-import 'lightgallery/css/lightgallery.css';
-import 'lightgallery/css/lg-thumbnail.css';
-import 'lightgallery/css/lg-zoom.css';
-
-
+import {designs} from '../data/portfolio'
+import Stage from './Stage.astro'
+import Arrow from './Arrow.astro'
 ---
-
-<section class="designs" id="designs">
-    <h2 class="designs__title--mobile">Selected Designs</h2>
-    <article class="designs__item">
-        <div class="designs__item__texts">
-            <h2 class="designs__title">Selected Designs</h2>
-            <div class="designs__inner-texts--left">
-                <h3 class="designs__item__title designs__item__title--right">UnloopNow</h3>
-                <div class="designs__item__paragraph designs__item__paragraph--right">UnloopNow is a mobile application designed for clients seeking to help users break free from harmful habits, such as excessive social media use, pornography consumption, and smoking.
-                    The app is built around the concept of "inner brightness"—a visual metaphor representing personal growth. As users progress toward their detox goals, their "brightness" increases, providing a sense of achievement.
-                    
-                    Additionally, UnloopNow includes various tools to support users in overcoming cravings and maintaining their commitment to a healthier lifestyle.
-                </div>
-            </div>
+<section id="designs" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected Designs</h2>
+      <a href="#development">Development <Arrow angle={90} /></a>
+    </div>
+    {designs.map(({name, type, media, detail, contribution, board}, i) => (
+      <article class="design">
+        <Stage {name} {media} {detail} layout={i?'relax':'unloop'} tint={i?'#80e3d6':'#f3cf90'} echo={i?undefined:'torus'}/>
+        <div>
+          <span class="micro">0{i+1} / {type}</span>
+          <h3>{name}</h3>
+          <p>{contribution}</p>
+          <a class="pill light" href={board.src} data-board={JSON.stringify(board)} data-title={name} aria-label={'View full design for ' + name}>View full design <Arrow /></a>
         </div>
-        <div id="lightgallery">
-            <a href={unloopDesign.src} class="designs__item__img-container gallery-item">
-                <img src={unloop.src} alt="UnloopNow" class="designs__item__img">
-            </a>
-        </div>
-        
-    </article>
-    <article class="designs__item">
-        <div id="lightgallery2">
-            <a href={relaxDesign.src} class="designs__item__img-container gallery-item">
-                <img src={relax.src} alt="RelaxApp" class="designs__item__img">
-            </a>
-        </div>
-        <div class="designs__item__texts">
-            <div class="designs__inner-texts--right">
-                <h3 class="designs__item__title">RelaxApp</h3>
-                <div class="designs__item__paragraph">RelaxApp is a mobile application designed to help healthcare professionals manage stress during their demanding workdays. This app provides a sanctuary through guided meditations, soothing soundscapes, ASMR, and other audio-based relaxation tools.
-
-                    RelaxApp includes practical features like a daily journal, customizable search filters, an AI-powered chat for emotional support, and personalized usage insights. The interface combines serene nature imagery, calming color palettes, and minimalist design to enhance visual tranquility—delivering an elegant, premium experience tailored for iOS users.
-                </div>
-            </div>
-        </div>
-
-    </article>
+      </article>
+    ))}
+  </div>
+  <dialog aria-labelledby="board-title" data-lenis-prevent>
+    <div class="toolbar">
+      <strong id="board-title"></strong>
+      <button type="button" aria-label="Zoom out">−</button>
+      <output>100%</output>
+      <button type="button" aria-label="Zoom in">+</button>
+      <button type="button" aria-label="Close design" autofocus>×</button>
+    </div>
+    <div class="sheet" tabindex="0" role="region" aria-label="Scrollable design"></div>
+  </dialog>
 </section>
-
 <script>
-    import lightGallery from 'lightgallery';
-    import lgThumbnail from 'lightgallery/plugins/thumbnail';
-    import lgZoom from 'lightgallery/plugins/zoom';
-  
-    lightGallery(document.getElementById('lightgallery'), {
-        plugins: [lgZoom, lgThumbnail],
-        download: false,
-        speed: 500,
-    });
-
-    lightGallery(document.getElementById('lightgallery2'), {
-        plugins: [lgZoom, lgThumbnail],
-        download: false,
-        speed: 500,
-    });
+  import '../scripts/designs'
 </script>
-
-<style>
-    .designs{
-        padding-top: 120px;
-        padding-left: 100px;
-        padding-right: 100px;
-        width: 100%;
-        box-sizing: border-box;
-        font-family: "Montserrat";
-        color: #fff;
-        box-sizing: border-box;
-
-    }
-
-    .designs__title{
-        font-size: 60px;
-        padding-bottom: 120px;
-        margin: 0;
-        opacity: 70%;
-        font-weight: 500;
-        text-align: right;
-        padding-right: 80px;
-    }
-
-    .designs__item{
-        display: flex;
-        flex-direction: row;
-        width: 100%;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .designs__item__texts{
-        width: 50%;
-    }
-    .designs__item__title{
-        font-size: 40px;
-        padding-bottom: 22px;
-        margin: 0;
-        opacity: 70%;
-        font-weight: 500;
-
-    }
-    .designs__item__paragraph{
-        font-size: 18px;
-        line-height: 26px;
-        margin: 0;
-        opacity: 70%;
-        white-space: pre-line;
-        font-weight: 20;
-    }
-
-    .designs__item__paragraph--right, .designs__item__title--right{
-        text-align: right;
-    }
-
-    #lightgallery, #lightgallery2{
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 50%;
-    }
-    .designs__item__img-container{
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .designs__inner-texts--left{
-        display: flex;
-        flex-direction: column;
-        justify-content: right;
-        max-width: 650px;
-        justify-self: right;
-        padding-right: 80px;
-
-    }
-
-    .designs__inner-texts--right{
-        display: flex;
-        flex-direction: column;
-        justify-content: left;
-        max-width: 650px;
-        padding-left: 80px;
-
-    }
-
-    .designs__item__img{
-        width: 100%;
-        transition: transform 0.3s ease;
-    }
-
-    .designs__item__img:hover{
-        transform: scale(1.1);
-        cursor: pointer;
-    }
-
-    .designs__title--mobile{
-        display: none;
-    }
-
-    @media (max-width: 1000px) {
-        .designs__title{
-            display: none;
-        }
-        .designs__title--mobile{
-            display: block;
-            font-size: 60px;
-            padding-bottom: 120px;
-            margin: 0;
-            opacity: 70%;
-            font-weight: 500;
-            text-align: right;
-            padding-right: 80px;
-            text-align: center;
-            padding-bottom: 80px;
-            padding-right: 0;
-        }
-
-        .designs__item{
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            
-        }
-
-        .designs__inner-texts--left{
-            padding-right: 0;
-            padding-left: 0;
-            width: 100%;
-            max-width: none;
-        }   
-
-        .designs__inner-texts--right{
-            padding-right: 0;
-            padding-left: 0;
-            width: 100%;
-            max-width: none;
-        }
-        .designs__item__texts{
-            width: 100%;
-            max-width: none;
-        }
-
-        .designs__item__paragraph--right{
-            text-align: left;
-        }
-        .designs__item__title{
-            text-align: center;
-        }
-
-        #lightgallery{
-            order: 1;
-            width: 100%;
-        }
-        #lightgallery2{
-            order: 1;
-            width: 100%;
-        }   
-
-        .designs__item__texts{
-            order: 2;
-        }
-    }
-
-    @media (max-width: 550px) {
-        .designs{
-            padding-left: 30px;
-            padding-right: 30px;
-        }
-        .designs__title--mobile{
-            font-size: 40px;
-        }
-        .designs__item__paragraph{
-            font-size: 16px;
-        }
-
-        .designs__item__title{
-            font-size: 24px !important;
-        }
-    }
-
-    @media (max-width: 400px) {
-        .designs{
-            padding-left: 15px;
-            padding-right: 15px;
-        }
-    }
-</style>

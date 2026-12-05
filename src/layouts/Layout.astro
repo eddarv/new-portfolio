@@ -1,46 +1,24 @@
+---
+import font from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
+import '../styles/site.css'
+import '../styles/sections.css'
+import '../styles/stage.css'
+import '../styles/motion.css'
+---
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-		<title>Edward RV - Portfolio</title>
-	</head>
-	<body>
-		<div class="main-content">
-			<slot />
-		</div>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <title>Edward Ramirez — Frontend Developer & Web Designer</title>
+    <meta name="description" content="Mobile app designs and websites by Edward Ramirez, a frontend developer, web designer and electronic engineer based in Bogotá, Colombia." />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/motion'
+    </script>
+  </body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		background: #060609;
-		font-family: Montserrat;
-		display: flex;
-		justify-content: center;
-		scroll-behavior: smooth;
-        overflow-x: hidden;
-
-	}
-	.main-content{
-		display: flex;
-		justify-content: flex-start;
-		flex-direction: column;
-		max-width: 1920px;
-		width: 100%;
-	}
-	*, *::after, *::before{
-		box-sizing: border-box;
-
-	}
-
-	
-</style>

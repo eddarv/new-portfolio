@@ -1,0 +1,130 @@
+diff --git a/src/components/Footer.astro b/src/components/Footer.astro
+index 45c4b91..c5a3041 100644
+--- a/src/components/Footer.astro
++++ b/src/components/Footer.astro
+@@ -41,12 +41,12 @@ import f4 from '../assets/f4.png';
+     .footer__icon {
+         height: 40px;
+         filter: brightness(0.7);
+-        transition: all 0.3s ease;
++        transition: filter var(--control-transition-duration) ease,
++                    transform var(--control-transition-duration) ease;
+     }
+ 
+-    .footer__icon:hover {
++    a:is(:hover, :focus-visible) .footer__icon {
+         filter: brightness(1);
+-        opacity: 1;
+         transform: scale(1.2);
+         
+     }
+diff --git a/src/components/Form.astro b/src/components/Form.astro
+index 7fbc2c9..f5efcf9 100644
+--- a/src/components/Form.astro
++++ b/src/components/Form.astro
+@@ -330,14 +330,15 @@ document.addEventListener('DOMContentLoaded', () => {
+         justify-content: center;
+         text-align: center;
+         padding: 15px 25px;
+-        transition: all 0.5s ease;
++        transition: background-color var(--control-transition-duration) ease,
++                    color var(--control-transition-duration) ease;
+         text-decoration: none;
+         width: max-content;
+         height: max-content;
+     }
+ 
+-    .form__button__text:hover{
+-        background: #06060900;
++    .form__button:is(:hover, :focus-visible) .form__button__text {
++        background-color: transparent;
+         color: #fff;
+ 
+     }
+diff --git a/src/components/Header.astro b/src/components/Header.astro
+index 4423c41..785fadd 100644
+--- a/src/components/Header.astro
++++ b/src/components/Header.astro
+@@ -30,8 +30,12 @@
+   }
+   .brand { gap: 14px; font-weight: 650; }
+   nav { gap: clamp(18px, 3vw, 54px); }
+-  a { color: #f7f6ff; text-decoration: none; }
+-  a:hover { color: #b4aeff; }
++  a {
++    color: #f7f6ff;
++    text-decoration: none;
++    transition: color var(--control-transition-duration) ease;
++  }
++  a:is(:hover, :focus-visible) { color: #b4aeff; }
+   .contact { border: 1px solid #777480; border-radius: 32px; padding: 12px 20px; }
+   :global(section[id]) { scroll-margin-top: 88px; }
+   @media (max-width: 760px) {
+diff --git a/src/components/Hero.astro b/src/components/Hero.astro
+index b75babc..746776a 100644
+--- a/src/components/Hero.astro
++++ b/src/components/Hero.astro
+@@ -74,10 +74,17 @@
+   h1 span { color: #ff8868; }
+   p { font-size: clamp(17px, 1.55vw, 28px); line-height: 1.5; color: #cccbd8; margin: 32px 0; }
+   .links { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+-  a { font-size: 15px; font-weight: 600; color: inherit; text-decoration: none; }
++  a {
++    font-size: 15px;
++    font-weight: 600;
++    color: inherit;
++    text-decoration: none;
++    transition: color var(--control-transition-duration) ease,
++                background-color var(--control-transition-duration) ease;
++  }
+   a:first-child { background: #f6f5fa; color: #14121d; border-radius: 32px; padding: 17px 24px; }
+-  a:hover { color: #a79dff; }
+-  a:first-child:hover { background: #c7c2ff; color: #14121d; }
++  a:is(:hover, :focus-visible) { color: #a79dff; }
++  a:first-child:is(:hover, :focus-visible) { background-color: #c7c2ff; color: #14121d; }
+   a span { margin-left: .6em; }
+   .art { width: min(100%, 64svh); justify-self: center; filter: drop-shadow(0 28px 32px #03031488); }
+   .mark {
+diff --git a/src/components/Websites.astro b/src/components/Websites.astro
+index a3119f1..51cd79a 100644
+--- a/src/components/Websites.astro
++++ b/src/components/Websites.astro
+@@ -263,14 +263,14 @@ import web8 from '../assets/web8.png';
+         justify-content: center;
+         text-align: center;
+         padding: 15px 25px;
+-        transition: background-color 0.5s ease;
++        transition: background-color var(--control-transition-duration) ease;
+         text-decoration: none;
+         width: max-content;
+         height: max-content;
+     }
+ 
+-    .websites__item__link:hover .websites__item__link__text{
+-        background: #06060900;
++    .websites__item__link:is(:hover, :focus-visible) .websites__item__link__text {
++        background-color: transparent;
+ 
+     }
+     
+diff --git a/src/layouts/Layout.astro b/src/layouts/Layout.astro
+index f0ce81b..49140e1 100644
+--- a/src/layouts/Layout.astro
++++ b/src/layouts/Layout.astro
+@@ -18,6 +18,16 @@
+ </html>
+ 
+ <style>
++    :global(:root) {
++        --control-transition-duration: 220ms;
++    }
++
++    @media (prefers-reduced-motion: reduce) {
++        :global(:root) {
++            --control-transition-duration: 0ms;
++        }
++    }
++
+ 	html,
+ 	body {
+ 		margin: 0;
