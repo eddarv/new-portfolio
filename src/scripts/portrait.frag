@@ -1,7 +1,7 @@
 varying vec2 uvScreen;
 uniform sampler2D source, relief, face;
 uniform vec2 size, crop, offset, lens;
-uniform float amount, drift, speed, eye, travel;
+uniform float amount, drift, speed, eye;
 
 vec2 coord(vec2 p) { return clamp(p * crop + offset, 0., 1.); }
 float heightAt(vec2 p) { return texture2D(relief,p).r; }
@@ -42,11 +42,9 @@ void main() {
     c = mix(c,ghost,.29*tail*(1.-body)*speed*amount*protect);
   }
 
-  // A horizontal scan follows the scroll in either direction.
+  // The lens reveals contours that follow the depth of the face.
   float ordinate = t.y + z*.115;
-  float band = abs(ordinate - travel*2.24);
-  float scan = smoothstep(.0,.13,travel) * (1.-smoothstep(.04,.27,band));
-  float reveal = max(scan * protect, force) * mask;
+  float reveal = force * mask;
   float line = ordinate*86.;
   float width = clamp(fwidth(line),.035,.5);
   float wave = abs(fract(line+.5)-.5);
@@ -54,6 +52,5 @@ void main() {
   float pins = 1.-smoothstep(.07,.14,length(vec2(fract(t.x*75.)-.5,wave)));
   vec3 foil = mix(gold,mint,smoothstep(-.42,.45,normal.x+.48*sin(12.*t.y)));
   c = mix(c,c*.79+foil*(.028+trace*.165+pins*.115+spec*.12),reveal);
-  c += scan*exp(-210.*band)*foil*.24;
   gl_FragColor = vec4(c,1.);
 }

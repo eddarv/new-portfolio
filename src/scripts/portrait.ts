@@ -1,12 +1,9 @@
-import { playback, reduced } from './playback'
+import { reduced } from './playback'
 import fragmentShader from './portrait.frag?raw'
 import vertexShader from './portrait.vert?raw'
 
 const frame = document.querySelector<HTMLElement>('#portrait')!
 const poster = frame.querySelector('img')!
-const video = frame.querySelector('video')
-const toggle = document.querySelector<HTMLButtonElement>('#portrait-toggle')
-const enableVideo = video && toggle && playback(video, toggle, 'portrait light loop', frame.dataset.auto === 'on')
 
 async function initialize() {
   const canvas = document.createElement('canvas')
@@ -23,7 +20,6 @@ async function initialize() {
   still.generateMipmaps = false
   still.minFilter = T.LinearFilter
   still.needsUpdate = true
-  const movie = video && new T.VideoTexture(video)
   const target = new T.Vector2()
   const lens = new T.Vector2()
   const size = new T.Vector2()
@@ -31,7 +27,7 @@ async function initialize() {
     relief: { value: depth }, face: { value: mask }, travel: { value: 0 },
     size: { value: size }, lens: { value: lens },
     crop: { value: new T.Vector2() }, offset: { value: new T.Vector2() },
-    source: { value: still as import('three').Texture },
+    source: { value: still },
     speed: { value: 0 }, drift: { value: 0 }, amount: { value: 0 },
     eye: { value: Number(frame.dataset.eye) },
   }
@@ -59,7 +55,7 @@ async function initialize() {
     renderer.setSize(width, height, false)
     // Match CSS object-fit: cover in UV space, accounting for the inverted Y axis.
     const [x,y] = getComputedStyle(poster).objectPosition.split(' ').map(parseFloat)
-    const aspect = video && !video.hidden ? video.videoWidth/video.videoHeight : poster.naturalWidth/poster.naturalHeight
+    const aspect = poster.naturalWidth/poster.naturalHeight
     const r = width / height / aspect
     const crop = uniforms.crop.value.set(Math.min(1, r), Math.min(1, 1/r))
     uniforms.offset.value.set((1-crop.x)*x/100, (1-crop.y)*(1-y/100))
@@ -74,7 +70,7 @@ async function initialize() {
     request = 0
     const dt = Math.min(36, Math.max(1, now-last))
     last = now
-    const {amount, speed, drift, source} = uniforms
+    const {amount, speed, drift} = uniforms
     const goal = hovered || now < pulse ? 1 : 0
     amount.value += (goal-amount.value) * (1-Math.exp(-dt/94))
     uniforms.travel.value = Number(frame.dataset.travel || 0)
@@ -88,11 +84,9 @@ async function initialize() {
     const damping = 1-Math.exp(-dt/81)
     speed.value += (Math.min(1, Math.hypot(dx,dy)/32)-speed.value)*damping
     drift.value += (Math.tanh(dx/27)-drift.value)*damping
-    const playing = movie && video && !video.hidden && video.readyState >= 2
-    source.value = playing ? movie : still
     renderer.render(scene, camera)
     canvas.hidden = false
-    if (playing || now < pulse || Math.abs(goal-amount.value)>.001 || speed.value>.001 || Math.abs(dx)+Math.abs(dy)>.1) wake()
+    if (now < pulse || Math.abs(goal-amount.value)>.001 || speed.value>.001 || Math.abs(dx)+Math.abs(dy)>.1) wake()
   }
 
   function point(e: PointerEvent) {
@@ -129,7 +123,6 @@ async function initialize() {
       document.body.dataset.gl = gl
       document.dispatchEvent(new Event('gl-status'))
     }
-    enableVideo?.(!faded && !context!.isContextLost())
     if (active) wake()
     if (!active) {
       cancelAnimationFrame(request)
@@ -139,15 +132,13 @@ async function initialize() {
       uniforms.amount.value = uniforms.speed.value = uniforms.drift.value = 0
     }
   }
-  video?.addEventListener('playing', resize)
   frame.addEventListener('portrait-scroll', () => {
     // Perspective can leave the frame's bounding box visible after the scene
-    // has faded. Stop both video decoding and shader work at that point.
+    // has faded. Stop shader work at that point.
     const hidden = Number(frame.dataset.travel || 0) >= .76
     if (hidden !== faded) { faded = hidden; sync() }
     wake()
   })
-  video?.addEventListener('pause', resize)
   canvas.addEventListener('webglcontextlost', sync)
   canvas.addEventListener('webglcontextrestored', sync)
   new ResizeObserver(resize).observe(frame)
@@ -159,7 +150,7 @@ async function initialize() {
 function start() {
   if (reduced.matches) return
   reduced.removeEventListener('change', start)
-  initialize().catch(() => enableVideo?.(false))
+  initialize().catch(() => { /* Keep the still image visible if WebGL fails. */ })
 }
 reduced.addEventListener('change', start)
 start()

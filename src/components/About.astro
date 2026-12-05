@@ -7,11 +7,6 @@ import Marquee from './Marquee.astro'
     <div class="profile-photo" data-turn={JSON.stringify(profile.turn)}
          style={`aspect-ratio:${profile.ratio};--pos:${profile.position.join('% ')}%`}>
       <img src={profile.poster} alt={profile.alt} loading="lazy" decoding="async" />
-      <label class="rotate-control micro" hidden>
-        Rotate
-        <input type="range" min="0" max={profile.turn.columns * profile.turn.rows - 1}
-          value={profile.turn.rest} aria-label="Rotate portrait from front to profile" />
-      </label>
     </div>
     <div>
       <h2>About me</h2>

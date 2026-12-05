@@ -12,20 +12,18 @@ export const portrait = {
   depth: '/media/depth.png',
   mask: '/media/mask.png',
   poster: '/media/edward.webp',
-  video: '/media/edward.mp4',
   alt: 'Front-facing portrait of Edward in a glass and concrete hall',
   ratio: '16 / 9',
   position: [65, 8],
   mobilePosition: [69, 0],
   eyeLine: 0.37, // from the top of the source image
-  autoplay: false,
-} satisfies Media & { depth: string; mask: string; mobilePosition: [number, number]; eyeLine: number; autoplay: boolean }
+} satisfies Media & { depth: string; mask: string; mobilePosition: [number, number]; eyeLine: number }
 
 export const profile = {
-  poster: '/media/profile-rest.webp', alt: 'Edward Ramirez in three-quarter view',
+  poster: '/media/profile-rest-aligned.webp', alt: 'Edward Ramirez in three-quarter view',
   ratio: '1 / 1', position: [50, 50],
   // Equal-size frames ordered left to right, top to bottom. Rest is zero-based.
-  turn: { src: '/media/profile-turn.webp', columns: 3, rows: 2, rest: 3, inset: 4 },
+  turn: { src: '/media/profile-turn-aligned.webp', columns: 3, rows: 3, rest: 7, inset: 0 },
 }
 
 function mockup(file: string, alt: string, loop = false): Media {

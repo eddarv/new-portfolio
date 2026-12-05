@@ -2,7 +2,6 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { createWire } from './wire'
-import { bindNodes } from './nodes'
 import { bindTurn } from './turn'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -142,18 +141,6 @@ export function animate() {
       gsap.from(title,{rotationX:36,transformOrigin:'0% 100%',transformPerspective:1350,y:36,
         ease:'power1.out',scrollTrigger:{trigger:title.parentElement,start:'top 96%',end:'top 54%',scrub:.26}})
     })
-    all('.node-loop').forEach(element=>{
-      const nodes = bindNodes(element)
-      pointer(element,element,(x,y)=>{
-        nodes.state.mx=x
-        nodes.state.my=y
-        nodes.draw()
-      })
-      gsap.fromTo(nodes.state,{turn:-1.1},{turn:0,ease:'power1.out',onUpdate:nodes.draw,
-        scrollTrigger:{trigger:element,start:'top bottom',end:'center 46%',scrub:.42}})
-      cleanup.push(nodes.reset)
-    })
-
     // The SVG strokes of the home link come apart and rejoin at each chapter.
     const mark = document.querySelector<HTMLAnchorElement>('.brand')!.cloneNode(true) as HTMLAnchorElement
     mark.className = 'chapter-mark'

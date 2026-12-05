@@ -2,17 +2,17 @@
 import {websites} from '../data/portfolio'
 import Arrow from './Arrow.astro'
 import Stage from './Stage.astro'
-import {projectNodes} from '../scripts/nodes'
+import {terrainStill, terrainWidth, terrainHeight} from '../scripts/nodes'
 ---
 <section id="development" class="section">
   <div class="wrap">
     <div class="development-head">
-      <div class="node-loop" aria-hidden="true">
-        <svg viewBox="-171 -172 342 344" fill="none" stroke-linecap="round">
-          {projectNodes().map(({links,dots},i)=>(
+      <div class="node-terrain" aria-hidden="true">
+        <svg viewBox={`0 0 ${terrainWidth} ${terrainHeight}`} preserveAspectRatio="none" fill="none" stroke-linecap="round">
+          {terrainStill().map(({links,dots,color,radius,line,dot})=>(
             <g>
-              <path d={links} stroke="#a6c8da" stroke-width=".85" opacity={.16 + i*.085}/>
-              <path d={dots} stroke={i===4?'#f0e8d6':'#d2ece9'} stroke-width={1.5+i*.72} opacity={.44+i*.14}/>
+              <path d={links} stroke={color} stroke-width=".65" opacity={line}/>
+              <path d={dots} stroke={color} stroke-width={radius*2} opacity={dot}/>
             </g>
           ))}
         </svg>
@@ -35,3 +35,9 @@ import {projectNodes} from '../scripts/nodes'
     </div>
   </div>
 </section>
+<script>
+  import { animateTerrain } from '../scripts/terrain-motion'
+
+  const terrain = document.querySelector<HTMLElement>('.node-terrain')
+  if (terrain) animateTerrain(terrain)
+</script>

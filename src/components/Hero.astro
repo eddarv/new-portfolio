@@ -10,9 +10,8 @@ const routes = [
 <section id="hero" tabindex="-1" style={`--poster:url("${p.poster}");--ratio:${p.ratio};--pos:${p.position[0]}% ${p.position[1]}%;--mobile-pos:${p.mobilePosition[0]}% ${p.mobilePosition[1]}%`}>
   <Header />
   <div class="scene">
-    <div id="portrait" data-depth={p.depth} data-mask={p.mask} data-eye={p.eyeLine} data-auto={p.autoplay ? 'on' : 'off'}>
+    <div id="portrait" data-depth={p.depth} data-mask={p.mask} data-eye={p.eyeLine}>
       <img src={p.poster} alt={p.alt} fetchpriority="high" />
-      {p.video && <video hidden muted loop playsinline preload="none" poster={p.poster} data-src={p.video} aria-hidden="true" />}
     </div>
   </div>
   <div class="intro wrap">
@@ -26,7 +25,6 @@ const routes = [
     <p>Frontend developer, web designer<br />&amp; electronic engineer.</p>
   </div>
   <nav id="work" class="routes wrap" aria-label="Work">
-    {p.video && <button hidden id="portrait-toggle" type="button" class="toggle" aria-label="Play portrait light loop" title="Play portrait light loop"></button>}
     {routes.map(r => (
       <a href={'#'+r.id}>
         <span class="wire-box" data-wire={r.shape}>
